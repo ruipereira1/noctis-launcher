@@ -56,6 +56,12 @@ shot() { adb exec-out screencap -p > $OUT/$1.png; }
 
 write_prefs false
 home
+sleep 4
+# Se aparecerem os diálogos de primeira utilização, fecha-os e repõe os dados da demonstração.
+adb shell input keyevent KEYCODE_BACK; sleep 2
+adb shell input keyevent KEYCODE_BACK; sleep 2
+write_prefs false
+home
 # Papel de parede do Noctis, aplicado pela própria app.
 adb shell am start -n $PKG/.MainActivity -a io.github.ruipereira1.noctis.action.WALLPAPER >/dev/null
 sleep 8
