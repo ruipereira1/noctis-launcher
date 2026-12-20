@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta NOCTIS (docs/design_tokens.json). -->
+<resources>
+    <color name="noctis_background">#080B10</color>
+    <color name="noctis_surface">#141922</color>
+    <color name="noctis_surface_elevated">#1C2430</color>
+    <color name="noctis_text_primary">#F2F4F7</color>
+    <color name="noctis_text_secondary">#A7AFBA</color>
+    <color name="noctis_amber">#F2A35B</color>
+    <color name="noctis_amber_soft">#C77B3C</color>
+    <color name="noctis_divider">#303946</color>
+</resources>

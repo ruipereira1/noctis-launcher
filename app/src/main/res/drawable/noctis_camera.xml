@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone "camera" do pack NOCTIS. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@color/noctis_surface" android:pathData="M7.0,1.0h10.0a6.0,6.0 0,0 1,6.0,6.0v10.0a6.0,6.0 0,0 1,-6.0,6.0h-10.0a6.0,6.0 0,0 1,-6.0,-6.0v-10.0a6.0,6.0 0,0 1,6.0,-6.0z" />
+    <path android:strokeColor="@color/noctis_amber" android:strokeWidth="1.55" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M6.0,6.5h12.0a2.5,2.5 0,0 1,2.5,2.5v8.0a2.5,2.5 0,0 1,-2.5,2.5h-12.0a2.5,2.5 0,0 1,-2.5,-2.5v-8.0a2.5,2.5 0,0 1,2.5,-2.5z" />
+    <path android:strokeColor="@color/noctis_amber" android:strokeWidth="1.55" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="m8 6.5 1.2-2h5.6l1.2 2" />
+    <path android:strokeColor="@color/noctis_amber" android:strokeWidth="1.55" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M8.6,13.0a3.4,3.4 0,1 1,6.8,0a3.4,3.4 0,1 1,-6.8,0z" />
+</vector>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone "browser" do pack NOCTIS. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@color/noctis_surface" android:pathData="M7.0,1.0h10.0a6.0,6.0 0,0 1,6.0,6.0v10.0a6.0,6.0 0,0 1,-6.0,6.0h-10.0a6.0,6.0 0,0 1,-6.0,-6.0v-10.0a6.0,6.0 0,0 1,6.0,-6.0z" />
+    <path android:strokeColor="@color/noctis_amber" android:strokeWidth="1.55" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M3.5,12.0a8.5,8.5 0,1 1,17.0,0a8.5,8.5 0,1 1,-17.0,0z" />
+    <path android:strokeColor="@color/noctis_amber" android:strokeWidth="1.55" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M3.8 9h16.4M8 4.5c2.4 2.2 3.2 4.7 3.2 7.5s-.8 5.3-3.2 7.5M16 4.5c-2.4 2.2-3.2 4.7-3.2 7.5s.8 5.3 3.2 7.5" />
+</vector>

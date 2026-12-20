@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Noctis</string>
+    <string name="lock_label">Noctis — bloquear ecrã</string>
+    <string name="lock_desc">Permite ao Noctis bloquear o ecrã quando tocas duas vezes num espaço vazio do ecrã inicial. Não lê nem recolhe nada do que aparece no ecrã.</string>
+</resources>
