@@ -1,0 +1,20 @@
+12-20 20:57:37.968  2801  4057 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{d5c9c50 com.google.android.apps.wallpaper/10186} BLOCKED
+12-20 20:57:38.154  2801  4057 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{388eeaa com.android.wallpaper.livepicker/10100} BLOCKED
+12-20 20:57:38.155  2801  4057 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{86ca902 com.android.wallpaper/10180} BLOCKED
+12-20 20:57:38.155  2801  4057 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{d5c9c50 com.google.android.apps.wallpaper/10186} BLOCKED
+12-20 20:57:38.888  2801  3168 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{388eeaa com.android.wallpaper.livepicker/10100} BLOCKED
+12-20 20:57:38.888  2801  3168 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{86ca902 com.android.wallpaper/10180} BLOCKED
+12-20 20:57:38.888  2801  3168 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{d5c9c50 com.google.android.apps.wallpaper/10186} BLOCKED
+12-20 20:57:39.273  2801  3212 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{388eeaa com.android.wallpaper.livepicker/10100} BLOCKED
+12-20 20:57:39.274  2801  3212 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{86ca902 com.android.wallpaper/10180} BLOCKED
+12-20 20:57:39.274  2801  3212 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{d5c9c50 com.google.android.apps.wallpaper/10186} BLOCKED
+12-20 20:57:39.333  2801  3212 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{388eeaa com.android.wallpaper.livepicker/10100} BLOCKED
+12-20 20:57:39.334  2801  3212 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{86ca902 com.android.wallpaper/10180} BLOCKED
+12-20 20:57:39.334  2801  3212 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{d5c9c50 com.google.android.apps.wallpaper/10186} BLOCKED
+12-20 20:57:40.112  2801  2897 D ActivityManager: freezing 4821 com.google.android.apps.wallpaper
+12-20 20:57:40.289  2801  4051 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{388eeaa com.android.wallpaper.livepicker/10100} BLOCKED
+12-20 20:57:40.289  2801  4051 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{86ca902 com.android.wallpaper/10180} BLOCKED
+12-20 20:57:40.289  2801  4051 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{d5c9c50 com.google.android.apps.wallpaper/10186} BLOCKED
+12-20 20:57:40.298  2801  4051 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{388eeaa com.android.wallpaper.livepicker/10100} BLOCKED
+12-20 20:57:40.298  2801  4051 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{86ca902 com.android.wallpaper/10180} BLOCKED
+12-20 20:57:40.298  2801  4051 I AppsFilter: interaction: PackageSetting{1e5c5e io.github.ruipereira1.noctis/10216} -> PackageSetting{d5c9c50 com.google.android.apps.wallpaper/10186} BLOCKED
