@@ -6,6 +6,14 @@ APK=app/build/outputs/apk/debug/app-debug.apk
 OUT=demo
 mkdir -p $OUT
 
+# Esperar que o sistema assente (a mudança de idioma reinicia parte do Android).
+for i in $(seq 1 60); do
+  [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && adb shell ls /sdcard/ >/dev/null 2>&1 && break
+  sleep 3
+done
+sleep 25
+adb shell getprop persist.sys.locale
+
 adb shell wm size 1080x2424
 adb shell wm density 420
 adb shell settings put system time_12_24 24
@@ -46,11 +54,12 @@ write_prefs false
 home
 # Papel de parede do Noctis, aplicado pela própria app.
 adb shell am start -n $PKG/.MainActivity -a io.github.ruipereira1.noctis.action.WALLPAPER >/dev/null
-sleep 6
+sleep 8
 home
-sleep 3
+sleep 4
+shot 0-papel-de-parede
 
-adb shell screenrecord --size 1080x2424 --time-limit 70 /sdcard/noctis.mp4 &
+adb shell screenrecord --size 1080x2424 --time-limit 70 /data/local/tmp/noctis.mp4 &
 REC=$!
 sleep 3
 shot 1-inicio
@@ -82,7 +91,7 @@ adb shell input swipe 540 900 540 1900 120; sleep 3
 shot 7-notificacoes
 adb shell input keyevent KEYCODE_BACK; sleep 3
 kill -INT $REC 2>/dev/null; sleep 4
-adb pull /sdcard/noctis.mp4 $OUT/noctis-pixel10a.mp4 || true
+adb pull /data/local/tmp/noctis.mp4 $OUT/noctis-pixel10a.mp4 || true
 
 # Modo sénior.
 write_prefs true
@@ -92,4 +101,5 @@ sleep 6
 shot 8-modo-senior
 
 adb logcat -d -s AndroidRuntime:E > $OUT/erros.txt || true
+adb logcat -d | grep -i "wallpaper" | tail -20 > $OUT/log-papel-de-parede.txt || true
 ls -la $OUT
