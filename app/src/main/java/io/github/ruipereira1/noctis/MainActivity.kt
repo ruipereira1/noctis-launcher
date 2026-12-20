@@ -244,6 +244,18 @@ class MainActivity : Activity() {
     /** Ação para aplicar o papel de parede Noctis a partir de fora (usada na demonstração). */
     private fun handleAction(intent: Intent?) {
         if (intent?.action == ACTION_WALLPAPER) applyNoctisWallpaper()
+        // Só na versão de testes: abre ecrãs diretamente para a demonstração no emulador.
+        val debug = applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
+        if (!debug || intent == null) return
+        when (intent.action) {
+            "$packageName.demo.DRAWER" -> {
+                openDrawer()
+                intent.getStringExtra("q")?.let { search.setText(it); search.setSelection(it.length) }
+                intent.getStringExtra("letter")?.let { main.postDelayed({ hideKeyboard(); jumpTo(it) }, 400) }
+                if (intent.getBooleanExtra("semTeclado", false)) main.postDelayed({ hideKeyboard() }, 400)
+            }
+            "$packageName.demo.SETTINGS" -> main.postDelayed({ showSettings() }, 300)
+        }
     }
 
     @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")

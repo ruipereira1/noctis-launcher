@@ -43,8 +43,12 @@ write_prefs() { # $1 = true/false (modo sénior)
     <string name="favs">${FAVS}</string>
 </map>
 XML
+  # Desativa a app enquanto escreve, para o sistema não a reabrir a meio.
+  adb shell pm disable-user --user 0 $PKG
   adb shell am force-stop $PKG
   adb exec-in run-as $PKG sh -c 'mkdir -p shared_prefs && cat > shared_prefs/sereno.xml' < /tmp/prefs.xml
+  adb shell pm enable $PKG
+  adb shell cmd package set-home-activity $PKG/.MainActivity
 }
 
 home() { adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null; sleep 5; }
@@ -65,37 +69,29 @@ sleep 3
 shot 1-inicio
 sleep 2
 
-# Lista de apps: deslizar para cima (o teclado abre para pesquisar).
-adb shell input swipe 540 1700 540 500 120; sleep 3
+A="am start -n $PKG/.MainActivity"
+# Lista de apps (com o teclado aberto para pesquisar).
+adb shell $A -a $PKG.demo.DRAWER >/dev/null; sleep 4
 shot 2-lista-apps
-# Deslocar a lista esconde o teclado.
-adb shell input swipe 540 1500 540 900 300; sleep 2
+adb shell $A -a $PKG.demo.DRAWER --ez semTeclado true >/dev/null; sleep 4
 shot 3-lista-sem-teclado
-# Barra A–Z: arrastar até à letra M.
-adb shell input swipe 1045 1000 1045 1500 800; sleep 2
+adb shell $A -a $PKG.demo.DRAWER --es letter M >/dev/null; sleep 4
 shot 4-barra-az
-# Pesquisa.
-adb shell input tap 540 300; sleep 1
-adb shell input text ca; sleep 3
+adb shell $A -a $PKG.demo.DRAWER --es q ca >/dev/null; sleep 4
 shot 5-pesquisa
-# Botão início fecha a lista.
 adb shell input keyevent KEYCODE_HOME; sleep 3
 
-# Toque longo num espaço vazio: definições.
-adb shell input swipe 540 1250 540 1250 1300; sleep 3
+# Definições (o que abre com toque longo num espaço vazio).
+adb shell $A -a $PKG.demo.SETTINGS >/dev/null; sleep 4
 shot 6-definicoes
 adb shell input keyevent KEYCODE_BACK; sleep 2
 
-# Deslizar para baixo: notificações.
-adb shell input swipe 540 900 540 1900 120; sleep 3
-shot 7-notificacoes
-adb shell input keyevent KEYCODE_BACK; sleep 3
 kill -INT $REC 2>/dev/null; sleep 4
 adb pull /data/local/tmp/noctis.mp4 $OUT/noctis-pixel10a.mp4 || true
 
 # Modo sénior.
 write_prefs true
-sleep 2
+sleep 3
 home
 sleep 6
 shot 8-modo-senior
