@@ -274,12 +274,22 @@ class MainActivity : Activity() {
         if (io.isShutdown) return
         io.execute {
             val loaded = repo.load(prefs)
+            // Ícones do ecrã inicial, da dock e das mais usadas antes de mostrar: nada aparece sem ícone.
+            val first = HashSet(prefs.favourites)
+            for (i in 0 until 4) prefs.dockSlot(i)?.let { first += it }
+            val dockPkgs = repo.glyphs.filterValues { it in dockDefaults }.keys
+            for (a in loaded) {
+                if (a.key in first || a.component.packageName in dockPkgs || prefs.launches(a.key) > 0) repo.icon(a)
+            }
             main.post {
                 apps = loaded
                 byKey = loaded.associateBy { it.key }
                 renderHome()
                 filter()
             }
+            // O resto em segundo plano, para a lista abrir já com todos os ícones.
+            for (a in loaded) repo.icon(a)
+            main.post { adapter.notifyDataSetChanged() }
         }
     }
 
@@ -402,7 +412,7 @@ class MainActivity : Activity() {
 
         favBox.removeAllViews()
         val favs = prefs.favourites.mapNotNull { byKey[it] }
-        home.background = if (prefs.senior) ColorDrawable(0x73000000) else null
+        home.background = if (prefs.senior) ColorDrawable(0x73000000) else getDrawable(R.drawable.home_scrim)
         renderDock()
         if (prefs.senior) {
             renderSenior(favs)
@@ -648,7 +658,7 @@ class MainActivity : Activity() {
         drawer.animate().alpha(1f).translationY(0f).setDuration(180).start()
         home.animate().alpha(0f).setDuration(140).start()
         search.requestFocus()
-        main.postDelayed({ if (drawerOpen) imm().showSoftInput(search, 0) }, 90)
+        main.postDelayed({ if (drawerOpen) showKeyboard() }, 200)
     }
 
     private fun closeDrawer(animate: Boolean = true) {
@@ -1210,6 +1220,12 @@ class MainActivity : Activity() {
     }
 
     private fun imm() = getSystemService(InputMethodManager::class.java)
+
+    private fun showKeyboard() {
+        search.requestFocus()
+        if (Build.VERSION.SDK_INT >= 30) window.insetsController?.show(WindowInsets.Type.ime())
+        imm().showSoftInput(search, InputMethodManager.SHOW_IMPLICIT)
+    }
 
     private fun hideKeyboard() {
         imm().hideSoftInputFromWindow(search.windowToken, 0)

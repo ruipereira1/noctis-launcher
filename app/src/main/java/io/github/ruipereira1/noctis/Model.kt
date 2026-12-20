@@ -5,7 +5,17 @@ import android.content.Context
 import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
 import android.graphics.Rect
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
+import android.graphics.RectF
+import android.graphics.Typeface
+import android.graphics.drawable.AdaptiveIconDrawable
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
+import android.os.Build
 import android.app.ActivityOptions
 import android.os.Process
 import android.os.UserHandle
@@ -29,6 +39,9 @@ private val marks = Regex("\\p{Mn}+")
 /** Minúsculas e sem acentos, para a pesquisa e a ordenação. */
 fun norm(s: String): String =
     Normalizer.normalize(s, Normalizer.Form.NFD).replace(marks, "").lowercase()
+
+private const val SURFACE = 0xFF141922.toInt()
+private const val AMBER = 0xFFF2A35B.toInt()
 
 class AppRepo(private val ctx: Context) {
     @Volatile var glyphs: Map<String, Int> = emptyMap()
@@ -71,10 +84,50 @@ class AppRepo(private val ctx: Context) {
         try {
             val pkg = app.component.packageName
             val g = if (themed) glyphs[pkg] ?: Glyphs.byName(pkg, app.original) else null
-            if (g != null) ctx.getDrawable(g)!! else app.info.getBadgedIcon(0)
+            when {
+                g != null -> ctx.getDrawable(g)!!
+                themed -> monoIcon(app)
+                else -> app.info.getBadgedIcon(0)
+            }
         } catch (_: Exception) {
             ctx.packageManager.defaultActivityIcon
         }
+    }
+
+    /**
+     * Ícone no estilo NOCTIS para apps que não estão no pack: a camada monocromática do ícone
+     * (Android 13+) pintada de âmbar sobre o quadrado graphite. Sem essa camada, usa a inicial.
+     */
+    private fun monoIcon(app: App): Drawable {
+        val size = 144
+        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val inset = size / 24f
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = SURFACE }
+        c.drawRoundRect(RectF(inset, inset, size - inset, size - inset), size * 0.25f, size * 0.25f, paint)
+        val mono = if (Build.VERSION.SDK_INT >= 33) {
+            (app.info.getIcon(0) as? AdaptiveIconDrawable)?.monochrome
+        } else {
+            null
+        }
+        if (mono != null) {
+            val m = mono.mutate()
+            val layer = (size * 1.18f).toInt()
+            val off = (size - layer) / 2
+            m.setBounds(off, off, off + layer, off + layer)
+            m.colorFilter = PorterDuffColorFilter(AMBER, PorterDuff.Mode.SRC_IN)
+            m.draw(c)
+        } else {
+            val letter = app.label.trim().firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+            val tp = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = AMBER
+                textSize = size * 0.44f
+                textAlign = Paint.Align.CENTER
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+            }
+            c.drawText(letter, size / 2f, size / 2f - (tp.descent() + tp.ascent()) / 2f, tp)
+        }
+        return BitmapDrawable(ctx.resources, bmp)
     }
 
     fun launch(app: App, from: View?) {
