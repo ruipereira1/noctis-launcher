@@ -112,7 +112,7 @@ class AppRepo(private val ctx: Context) {
         }
         if (mono != null) {
             val m = mono.mutate()
-            val layer = (size * 1.18f).toInt()
+            val layer = (size * 1.55f).toInt()
             val off = (size - layer) / 2
             m.setBounds(off, off, off + layer, off + layer)
             m.colorFilter = PorterDuffColorFilter(AMBER, PorterDuff.Mode.SRC_IN)

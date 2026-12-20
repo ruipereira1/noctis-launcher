@@ -664,6 +664,7 @@ class MainActivity : Activity() {
     private fun closeDrawer(animate: Boolean = true) {
         if (!drawerOpen) return
         drawerOpen = false
+        keyboardPending = false
         hideKeyboard()
         search.clearFocus()
         drawer.animate().cancel()
@@ -1221,7 +1222,17 @@ class MainActivity : Activity() {
 
     private fun imm() = getSystemService(InputMethodManager::class.java)
 
+    private var keyboardPending = false
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && keyboardPending && drawerOpen) main.postDelayed({ showKeyboard() }, 120)
+    }
+
     private fun showKeyboard() {
+        // Sem foco na janela o Android ignora o pedido: tenta outra vez quando o foco chegar.
+        keyboardPending = !hasWindowFocus()
+        if (keyboardPending) return
         search.requestFocus()
         if (Build.VERSION.SDK_INT >= 30) window.insetsController?.show(WindowInsets.Type.ime())
         imm().showSoftInput(search, InputMethodManager.SHOW_IMPLICIT)
