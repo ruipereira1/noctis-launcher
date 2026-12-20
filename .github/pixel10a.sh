@@ -39,49 +39,57 @@ XML
   adb exec-in run-as $PKG sh -c 'mkdir -p shared_prefs && cat > shared_prefs/sereno.xml' < /tmp/prefs.xml
 }
 
-home() { adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null; sleep 4; }
+home() { adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null; sleep 5; }
 shot() { adb exec-out screencap -p > $OUT/$1.png; }
 
-# Papel de parede do Noctis (o mesmo que a app aplica).
 write_prefs false
-adb push app/src/main/res/drawable-nodpi/noctis_wallpaper.jpg /sdcard/Download/noctis.jpg
-adb shell cmd wallpaper set-wallpaper /sdcard/Download/noctis.jpg 2>/dev/null || true
-
 home
-adb shell screenrecord --size 1080x2424 --time-limit 60 /sdcard/noctis.mp4 &
+# Papel de parede do Noctis, aplicado pela própria app.
+adb shell am start -n $PKG/.MainActivity -a io.github.ruipereira1.noctis.action.WALLPAPER >/dev/null
+sleep 6
+home
+sleep 3
+
+adb shell screenrecord --size 1080x2424 --time-limit 70 /sdcard/noctis.mp4 &
 REC=$!
-sleep 2
+sleep 3
 shot 1-inicio
 sleep 2
 
-# Gaveta de apps: deslizar para cima.
-adb shell input swipe 540 2000 540 700 120; sleep 2
-adb shell input keyevent KEYCODE_BACK; sleep 1   # esconde o teclado
+# Lista de apps: deslizar para cima (o teclado abre para pesquisar).
+adb shell input swipe 540 1700 540 500 120; sleep 3
 shot 2-lista-apps
-adb shell input swipe 980 900 980 1500 600; sleep 1   # barra A–Z
-shot 3-barra-az
-adb shell input text ca; sleep 2
-shot 4-pesquisa
-adb shell input keyevent KEYCODE_BACK; sleep 1
-adb shell input keyevent KEYCODE_BACK; sleep 2
+# Deslocar a lista esconde o teclado.
+adb shell input swipe 540 1500 540 900 300; sleep 2
+shot 3-lista-sem-teclado
+# Barra A–Z: arrastar até à letra M.
+adb shell input swipe 1045 1000 1045 1500 800; sleep 2
+shot 4-barra-az
+# Pesquisa.
+adb shell input tap 540 230; sleep 1
+adb shell input text ca; sleep 3
+shot 5-pesquisa
+# Botão início fecha a lista.
+adb shell input keyevent KEYCODE_HOME; sleep 3
 
 # Toque longo num espaço vazio: definições.
-adb shell input swipe 540 1150 540 1150 1200; sleep 2
-shot 5-definicoes
+adb shell input swipe 540 1250 540 1250 1300; sleep 3
+shot 6-definicoes
 adb shell input keyevent KEYCODE_BACK; sleep 2
 
 # Deslizar para baixo: notificações.
-adb shell input swipe 540 900 540 1900 120; sleep 2
-shot 6-notificacoes
-adb shell input keyevent KEYCODE_BACK; sleep 2
-sleep 3
-kill -INT $REC 2>/dev/null; sleep 3
+adb shell input swipe 540 900 540 1900 120; sleep 3
+shot 7-notificacoes
+adb shell input keyevent KEYCODE_BACK; sleep 3
+kill -INT $REC 2>/dev/null; sleep 4
 adb pull /sdcard/noctis.mp4 $OUT/noctis-pixel10a.mp4 || true
 
 # Modo sénior.
 write_prefs true
+sleep 2
 home
-shot 7-modo-senior
+sleep 6
+shot 8-modo-senior
 
 adb logcat -d -s AndroidRuntime:E > $OUT/erros.txt || true
 ls -la $OUT

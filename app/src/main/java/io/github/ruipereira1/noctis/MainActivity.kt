@@ -145,6 +145,7 @@ class MainActivity : Activity() {
         setupDrawer()
         getSystemService(LauncherApps::class.java).registerCallback(callback, main)
         reload()
+        handleAction(intent)
 
         if (prefs.firstRun) {
             prefs.firstRun = false
@@ -235,6 +236,12 @@ class MainActivity : Activity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         closeDrawer()
+        handleAction(intent)
+    }
+
+    /** Ação para aplicar o papel de parede Noctis a partir de fora (usada na demonstração). */
+    private fun handleAction(intent: Intent?) {
+        if (intent?.action == ACTION_WALLPAPER) applyNoctisWallpaper()
     }
 
     @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
@@ -1198,6 +1205,7 @@ class MainActivity : Activity() {
         private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
         private const val SHADOW = 0x66000000
         private const val REQ_CONTACT = 9
+        private const val ACTION_WALLPAPER = "io.github.ruipereira1.noctis.action.WALLPAPER"
         private const val REQ_CALL = 10
         private val ACCENT = Color.rgb(0xF2, 0xA3, 0x5B)
         private val DIALOG = android.R.style.Theme_DeviceDefault_Dialog_Alert
