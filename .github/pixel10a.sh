@@ -75,7 +75,7 @@ shot 3-lista-sem-teclado
 adb shell input swipe 1045 1000 1045 1500 800; sleep 2
 shot 4-barra-az
 # Pesquisa.
-adb shell input tap 540 230; sleep 1
+adb shell input tap 540 300; sleep 1
 adb shell input text ca; sleep 3
 shot 5-pesquisa
 # Botão início fecha a lista.

@@ -106,6 +106,8 @@ class MainActivity : Activity() {
     private var drawerOpen = false
     private var downOnItem = false
     private var gestureFired = false
+    private var downX = 0f
+    private var downY = 0f
 
     private val callback = object : LauncherApps.Callback() {
         override fun onPackageRemoved(packageName: String, user: UserHandle) = changed(packageName)
@@ -340,8 +342,19 @@ class MainActivity : Activity() {
         if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
             downOnItem = hitsItem(ev)
             gestureFired = false
+            downX = ev.rawX
+            downY = ev.rawY
         }
         homeGestures.onTouchEvent(ev)
+        // Gestos rápidos com poucos pontos de toque não chegam ao onFling: decide também pela distância.
+        if (!gestureFired && ev.actionMasked == MotionEvent.ACTION_UP) {
+            val dy = ev.rawY - downY
+            val dx = ev.rawX - downX
+            if (abs(dy) > dp(120) && abs(dy) > abs(dx) * 1.5f) {
+                gestureFired = true
+                if (dy < 0) openDrawer() else expandNotifications()
+            }
+        }
         if (gestureFired) {
             // O gesto foi usado: cancela o toque nas vistas por baixo.
             val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
@@ -560,8 +573,14 @@ class MainActivity : Activity() {
                 return false
             }
         })
+        var listDownY = 0f
         list.setOnTouchListener { _, ev ->
             listGestures.onTouchEvent(ev)
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_DOWN -> listDownY = ev.rawY
+                MotionEvent.ACTION_UP ->
+                    if (drawerOpen && ev.rawY - listDownY > dp(160) && !list.canScrollVertically(-1)) closeDrawer()
+            }
             false
         }
         list.setOnScrollListener(object : AbsListView.OnScrollListener {
