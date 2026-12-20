@@ -69,7 +69,7 @@ home
 sleep 4
 shot 0-papel-de-parede
 
-adb shell screenrecord --size 1080x2424 --time-limit 70 /data/local/tmp/noctis.mp4 &
+adb shell screenrecord --size 1080x2424 --time-limit 45 /data/local/tmp/noctis.mp4 &
 REC=$!
 sleep 3
 shot 1-inicio
@@ -92,7 +92,7 @@ adb shell $A -a $PKG.demo.SETTINGS >/dev/null; sleep 4
 shot 6-definicoes
 adb shell input keyevent KEYCODE_BACK; sleep 2
 
-kill -INT $REC 2>/dev/null; sleep 4
+wait $REC; sleep 3
 adb pull /data/local/tmp/noctis.mp4 $OUT/noctis-pixel10a.mp4 || true
 
 # Modo sénior.
