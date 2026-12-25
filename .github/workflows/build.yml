@@ -59,3 +59,25 @@ jobs:
         with:
           name: capturas-api${{ matrix.api-level }}
           path: capturas/
+
+  guardar:
+    # Guarda o APK e as capturas neste ramo, para se poderem descarregar sem sessão no GitHub.
+    needs: [ debug, emulador ]
+    if: always() && needs.debug.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/resultado
+      - run: |
+          rm -rf resultado && mkdir resultado
+          cp -r /tmp/resultado/capturas-* resultado/ || true
+          if [ "${{ needs.emulador.result }}" = success ]; then cp /tmp/resultado/SimpleCare-debug/SimpleCare-debug.apk resultado/; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f resultado
+          git commit -m "Update test results" || exit 0
+          git push
