@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">SimpleCare</string>
+    <string name="back">Voltar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="family">Família</string>
+
+    <string name="phone">Telefone</string>
+    <string name="contacts">Contactos</string>
+    <string name="games">Jogos</string>
+    <string name="battery_low">Bateria fraca (%1$d%%). Ligue ao carregador.</string>
+    <string name="setup_card">Configurar o telemóvel</string>
+    <string name="setup_card_hint">Para a família: escolher aplicações, contactos e PIN.</string>
+    <string name="launch_failed">Não foi possível abrir. Peça ajuda à família.</string>
+
+    <string name="contacts_empty">Ainda não há contactos. A família pode adicioná-los.</string>
+    <string name="call_question">Ligar a %1$s?</string>
+    <string name="call">Ligar</string>
+    <string name="emergency">Emergência 112</string>
+
+    <string name="pin_enter">PIN da família</string>
+    <string name="pin_create">Criar PIN da família</string>
+    <string name="pin_create_hint">6 números. Só a família deve saber.</string>
+    <string name="pin_confirm">Repetir o PIN</string>
+    <string name="pin_weak">Escolha um PIN menos óbvio.</string>
+    <string name="pin_mismatch">Os PIN não coincidem. Tente de novo.</string>
+    <string name="pin_wrong">PIN errado.</string>
+    <string name="pin_locked">Demasiadas tentativas. Aguarde %1$d s.</string>
+    <string name="pin_forgot">Esqueci-me do PIN</string>
+    <string name="pin_digits">%1$d de 6 números introduzidos</string>
+    <string name="erase">Apagar</string>
+    <string name="recovery_title">Código de recuperação</string>
+    <string name="recovery_show_hint">Guarde este código fora deste telemóvel. Serve para criar um novo PIN se o esquecer. Não volta a ser mostrado.</string>
+    <string name="recovery_saved">Já guardei o código</string>
+    <string name="recovery_enter_hint">Escreva o código guardado quando criou o PIN.</string>
+    <string name="recovery_wrong">Código errado.</string>
+    <string name="recovery_continue">Continuar</string>
+
+    <string name="admin_title">Gestão da família</string>
+    <string name="admin_notice">Nesta versão, as aplicações não autorizadas ficam ocultas, mas não bloqueadas. Continuam acessíveis por outros caminhos do Android.</string>
+    <string name="admin_home_default">O SimpleCare é o ecrã inicial</string>
+    <string name="admin_home_set">Definir como ecrã inicial</string>
+    <string name="admin_home_change">Mudar de ecrã inicial</string>
+    <string name="admin_apps">Aplicações e jogos</string>
+    <string name="admin_contacts">Contactos favoritos</string>
+    <string name="admin_display">Texto e botões</string>
+    <string name="admin_change_pin">Mudar o PIN</string>
+    <string name="admin_android_settings">Definições do Android</string>
+    <string name="search_apps">Procurar aplicação</string>
+    <string name="category_hidden">Oculta</string>
+    <string name="category_app">Início</string>
+    <string name="category_game">Jogos</string>
+    <string name="order_title">Ordem no ecrã inicial</string>
+    <string name="all_apps">Todas as aplicações</string>
+    <string name="move_up">Mover %1$s para cima</string>
+    <string name="move_down">Mover %1$s para baixo</string>
+    <string name="contact_add">Adicionar contacto</string>
+    <string name="contact_remove">Remover %1$s</string>
+    <string name="direct_calls_on">Chamadas diretas ativas</string>
+    <string name="direct_calls_allow">Permitir chamadas diretas</string>
+    <string name="direct_calls_hint">Sem esta permissão, o número abre no telefone e é preciso carregar em ligar.</string>
+    <string name="text_size">Tamanho do texto</string>
+    <string name="text_normal">Normal</string>
+    <string name="text_large">Grande</string>
+    <string name="text_huge">Muito grande</string>
+    <string name="single_column">Um botão por linha</string>
+    <string name="single_column_hint">Botões mais largos e fáceis de acertar.</string>
+</resources>
